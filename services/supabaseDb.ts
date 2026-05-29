@@ -3699,7 +3699,7 @@ export const db = {
             const client = supabaseAdmin || supabase;
             const { data, error } = await client
                 .from('influencer_stories')
-                .upsert([story], { onConflict: 'influencer_id,story_link' })
+                .insert([story])
                 .select()
                 .single();
             if (error) throw error;

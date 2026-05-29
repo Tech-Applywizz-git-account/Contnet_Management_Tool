@@ -79,9 +79,9 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
         fetchInfluencerData();
     }, [influencerId, influencerName]);
 
-    const fetchInfluencerData = async () => {
+    const fetchInfluencerData = async (silent = false) => {
         try {
-            setLoading(true);
+            if (!silent) setLoading(true);
             let data: any = null;
 
             // 1. Try to fetch by ID first (most reliable)
@@ -120,7 +120,7 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
             console.error('Error in fetchInfluencerData:', error);
             toast.error('Failed to load influencer details');
         } finally {
-            setLoading(false);
+            if (!silent) setLoading(false);
         }
     };
 
@@ -134,8 +134,8 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
         if (storyToRemove.id) {
             try {
                 await db.influencerStories.delete(storyToRemove.id);
-                toast.success('story deleted');
-                fetchInfluencerData(); // Refresh list
+                toast.success('Story deleted successfully');
+                await fetchInfluencerData(true); // Await so list updates immediately
             } catch (err) {
                 console.error('Failed to delete story:', err);
                 toast.error('Failed to remove story');
@@ -143,6 +143,7 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
         } else {
             const newStories = stories.filter((_, i) => i !== index);
             setStories(newStories);
+            toast.success('Story removed');
         }
     };
 
@@ -172,7 +173,7 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
                     story_link: story.story_link,
                     story_caption: story.story_caption
                 });
-                toast.success('saves updated');
+                toast.success('Story updated successfully');
             } else {
                 // Add new
                 await (db as any).influencerStories.add({
@@ -182,13 +183,14 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
                     story_caption: story.story_caption,
                     created_by_user_id: user.id
                 });
-                toast.success('story added');
+                toast.success('Story added successfully');
             }
             
-            fetchInfluencerData(); // Refresh to get IDs
+            // Await the refresh so state updates before saving indicator clears
+            await fetchInfluencerData(true);
         } catch (error: any) {
             console.error('Error saving story:', error);
-            toast.error('Failed to save story');
+            toast.error('Failed to save story: ' + (error?.message || 'Unknown error'));
         } finally {
             setSaving(false);
         }
