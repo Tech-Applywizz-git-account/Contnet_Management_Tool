@@ -2057,6 +2057,20 @@ const PABrandDetails: React.FC<PABrandDetailsProps> = ({ user }) => {
                     />
                   </div>
                 </div>
+
+                <div className="space-y-2">
+                  <label className="text-[10px] font-black uppercase text-slate-400">Contact Details</label>
+                  <div className="relative">
+                    <Briefcase className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
+                    <input 
+                      type="text" 
+                      value={editingInfluencer.contact_details || ''}
+                      onChange={(e) => setEditingInfluencer({...editingInfluencer, contact_details: e.target.value})}
+                      className="w-full pl-10 pr-4 py-3 border-2 border-black font-bold focus:outline-none focus:bg-slate-50"
+                      placeholder="Phone / WhatsApp / Other"
+                    />
+                  </div>
+                </div>
                 
                 <div className="space-y-2">
                   <label className="text-[10px] font-black uppercase text-slate-400">Niche</label>

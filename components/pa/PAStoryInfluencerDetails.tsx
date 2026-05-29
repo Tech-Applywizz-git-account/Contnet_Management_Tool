@@ -44,7 +44,12 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
                 product_received: influencer.product_received || 'no',
                 payment: influencer.payment || 'no',
                 platform_type: influencer.platform_type || '',
-                payment_date: influencer.payment_date || ''
+                payment_date: influencer.payment_date || '',
+                influencer_email: influencer.influencer_email || '',
+                contact_details: influencer.contact_details || '',
+                niche: influencer.niche || '',
+                location: influencer.location || '',
+                vercel_form_link: influencer.vercel_form_link || ''
             });
         }
     }, [influencer]);
@@ -61,7 +66,12 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
                 product_received: editForm.product_received,
                 payment: editForm.payment,
                 platform_type: editForm.platform_type,
-                payment_date: editForm.payment_date
+                payment_date: editForm.payment_date,
+                influencer_email: editForm.influencer_email,
+                contact_details: editForm.contact_details,
+                niche: editForm.niche,
+                location: editForm.location,
+                vercel_form_link: editForm.vercel_form_link
             };
             await db.influencers.update(actualInfluencerId, updates);
             toast.success('Influencer details updated');
@@ -282,6 +292,46 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-1">
+                                    <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest pl-2">Email</label>
+                                    <input 
+                                        type="email" 
+                                        value={editForm.influencer_email || ''}
+                                        onChange={(e) => setEditForm({...editForm, influencer_email: e.target.value})}
+                                        className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl font-bold text-xs focus:border-indigo-500 outline-none"
+                                    />
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest pl-2">Contact Details</label>
+                                    <input 
+                                        type="text" 
+                                        value={editForm.contact_details || ''}
+                                        onChange={(e) => setEditForm({...editForm, contact_details: e.target.value})}
+                                        className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl font-bold text-xs focus:border-indigo-500 outline-none"
+                                    />
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="space-y-1">
+                                    <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest pl-2">Niche</label>
+                                    <input 
+                                        type="text" 
+                                        value={editForm.niche || ''}
+                                        onChange={(e) => setEditForm({...editForm, niche: e.target.value})}
+                                        className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl font-bold text-xs focus:border-indigo-500 outline-none"
+                                    />
+                                </div>
+                                <div className="space-y-1">
+                                    <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest pl-2">Country / Location</label>
+                                    <input 
+                                        type="text" 
+                                        value={editForm.location || ''}
+                                        onChange={(e) => setEditForm({...editForm, location: e.target.value})}
+                                        className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl font-bold text-xs focus:border-indigo-500 outline-none"
+                                    />
+                                </div>
+                            </div>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="space-y-1">
                                     <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest pl-2">Collab Type</label>
                                     <select 
                                         value={editForm.commercials}
@@ -332,6 +382,16 @@ const PAStoryInfluencerDetails: React.FC<Props> = ({ influencerId, brandName, in
                                     type="date" 
                                     value={editForm.payment_date}
                                     onChange={(e) => setEditForm({...editForm, payment_date: e.target.value})}
+                                    className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl font-bold text-xs focus:border-indigo-500 outline-none"
+                                />
+                            </div>
+
+                            <div className="space-y-1">
+                                <label className="text-[8px] font-black uppercase text-slate-400 tracking-widest pl-2">Vercel Form Link</label>
+                                <input 
+                                    type="url" 
+                                    value={editForm.vercel_form_link || ''}
+                                    onChange={(e) => setEditForm({...editForm, vercel_form_link: e.target.value})}
                                     className="w-full bg-slate-50 border border-slate-200 p-3 rounded-xl font-bold text-xs focus:border-indigo-500 outline-none"
                                 />
                             </div>
